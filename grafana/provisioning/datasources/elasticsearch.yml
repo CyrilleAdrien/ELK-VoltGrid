@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: Elasticsearch-VoltGrid
+    type: elasticsearch
+    uid: elasticsearch-voltgrid
+    access: proxy
+    url: http://elasticsearch:9200
+    isDefault: true
+    editable: true
+    jsonData:
+      index: "voltgrid-logs*"
+      timeField: "@timestamp"
+      esVersion: "8.15.0"
+      maxConcurrentShardRequests: 5
+      logMessageField: "message"
+      logLevelField: "status"
